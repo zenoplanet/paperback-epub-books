@@ -1,0 +1,1 @@
+{"name":"EPUB Books","description":"English books from Project Gutenberg, Standard Ebooks, Cory Doctorow and your own EPUBs.","version":"0.4.0","icon":"icon.png","language":"en","contentRating":"MATURE","capabilities":[1,64,4,32],"badges":[{"label":"EPUB","backgroundColor":"#176b5a","textColor":"#ffffff"}],"developers":[{"name":"EPUB Books"}],"id":"EpubReader"}
