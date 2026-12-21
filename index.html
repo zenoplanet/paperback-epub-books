@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPUB Books for Paperback</title><link rel="icon" href="./EpubReader/static/icon.png">
+<style>*{box-sizing:border-box}body{background:#101916;color:#fbf6e9;font:17px/1.55 system-ui;margin:0}main{margin:10vh auto;padding:28px;max-width:550px}img{border-radius:20%}h1{font:normal 48px Georgia;margin:18px 0 4px}p{color:#bdd0c9}a{color:#98e5c8}#add{display:block;padding:14px;background:#98e5c8;color:#102a22;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;margin:30px 0 20px}input{width:100%;background:#1e3029;border:1px solid #47685d;border-radius:10px;color:#fff;padding:14px;font-size:16px}small{display:block;margin-top:22px;color:#acc6bc}</style>
+<main><img width="78" height="78" alt="" src="./EpubReader/static/icon.png"><h1>EPUB Books</h1><span id="version">Paperback 0.9</span>
+<p>Open this page in Safari on your iPhone to add the extension repository.</p>
+<a id="add">Add to Paperback</a>
+<label>Repository URL<input id="url" readonly onclick="this.select()"></label>
+<small>Public catalog and extension updates only. Your personal EPUBs stay private.</small>
+<small><a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a></small></main>
+<script>
+const base=new URL('.',location.href).href.replace(/\/$/,'');
+document.querySelector('#url').value=base;
+document.querySelector('#add').href='paperback://addRepo?displayName=EPUB%20Books&url='+encodeURIComponent(base);
+fetch('./versioning.json').then(r=>r.json()).then(v=>document.querySelector('#version').textContent='Paperback 0.9 · v'+v.sources[0].version).catch(()=>document.querySelector('#version').textContent='Repository unavailable. Try again later.');
+</script></html>
